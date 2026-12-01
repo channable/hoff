@@ -5865,6 +5865,116 @@ main = hspec $ do
                    , ACleanupTestBranch (PullRequestId 2)
                    ]
 
+    it "handles reapproving a PR with priority" $ do
+      let
+        state =
+          Project.insertPullRequest (PullRequestId 1) (Branch "fst") masterBranch (Sha "ab1") "First PR" (Username "tyrell") $
+            Project.insertPullRequest (PullRequestId 2) (Branch "snd") masterBranch (Sha "cd2") "Second PR" (Username "rachael") $
+              Project.insertPullRequest (PullRequestId 3) (Branch "trd") masterBranch (Sha "ef3") "Third PR" (Username "rachael") $
+                Project.emptyProjectState
+        events =
+          [ CommentAdded (PullRequestId 1) "deckard" Nothing "@bot merge"
+          , CommentAdded (PullRequestId 2) "deckard" Nothing "@bot merge"
+          , CommentAdded (PullRequestId 3) "deckard" Nothing "@bot merge"
+          , BuildStatusChanged (Sha "1ab") "default" (Project.BuildStarted "example.com/1ab")
+          , CommentAdded (PullRequestId 2) "deckard" Nothing "@bot merge with priority"
+          , BuildStatusChanged (Sha "2de") "default" (Project.BuildStarted "example.com/2de")
+          , BuildStatusChanged (Sha "1ab") "default" (Project.BuildSucceeded) -- PR#1, ignored
+          , BuildStatusChanged (Sha "2de") "default" (Project.BuildSucceeded) -- PR#2
+          , PullRequestCommitChanged (PullRequestId 2) (Sha "2de")
+          , PullRequestClosed (PullRequestId 2)
+          ]
+        -- For this test, we assume all integrations and pushes succeed.
+        results =
+          defaultResults
+            { resultIntegrate =
+                [ Right (Sha "1ab")
+                , Right (Sha "2bc")
+                , Right (Sha "3cd")
+                , Right (Sha "2de")
+                , Right (Sha "1ef")
+                , Right (Sha "3fg")
+                ]
+            }
+        run = runActionCustom results
+        actions = snd $ run $ handleEventsTest events state
+      actions
+        `shouldBe` [ AIsReviewer "deckard"
+                   , ALeaveComment
+                      (PullRequestId 1)
+                      "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, rebasing now."
+                   , ATryIntegrate
+                      "Merge #1: First PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: Normal\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
+                      []
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1ab, waiting for CI …"
+                   , AIsReviewer "deckard"
+                   , ALeaveComment
+                      (PullRequestId 2)
+                      "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
+                      \waiting for rebase behind one pull request."
+                   , ATryIntegrate
+                      "Merge #2: Second PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: Normal\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
+                      [PullRequestId 1]
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , AIsReviewer "deckard"
+                   , ALeaveComment
+                      (PullRequestId 3)
+                      "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
+                      \waiting for rebase behind 2 pull requests."
+                   , ATryIntegrate
+                      "Merge #3: Third PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: Normal\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
+                      [PullRequestId 1, PullRequestId 2]
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
+                   , AIsReviewer "deckard"
+                   , ALeaveComment (PullRequestId 2) "Stopping integration because the PR changed after approval."
+                   , ACleanupTestBranch (PullRequestId 2)
+                   , ALeaveComment
+                      (PullRequestId 2)
+                      "<!-- Hoff: ignore -->\nPull request approved for merge with high priority by @deckard, \
+                      \rebasing now."
+                   , ATryIntegrate
+                      "Merge #2: Second PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: High\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
+                      []
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nRebased as 2de, waiting for CI …"
+                   , ATryIntegrate
+                      "Merge #1: First PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: Normal\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
+                      [PullRequestId 2]
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1ef behind 1 other PR, waiting for CI …"
+                   , ATryIntegrate
+                      "Merge #3: Third PR\n\n\
+                      \Approved-by: deckard\n\
+                      \Priority: Normal\n\
+                      \Auto-deploy: false\n"
+                      (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
+                      [PullRequestId 2, PullRequestId 1]
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3fg behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2de) started."
+                   , ATryForcePush (Branch "snd") (Sha "2de")
+                   , ATryPromote (Sha "2de")
+                   , ACleanupTestBranch (PullRequestId 2)
+                   ]
+
     it "handles a priority deploy" $ do
       let
         state =
