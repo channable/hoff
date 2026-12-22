@@ -122,7 +122,7 @@ data Action :: Effect where
   -- This is a record type, but the names are currently only used for documentation.
   TryIntegrate
     :: { _mergeCommitMessage :: Text
-       , _integrationCandidate :: (PullRequestId, Branch, Sha)
+       , _integrationCandidate :: (PullRequestId, Sha)
        , _train :: [PullRequestId]
        }
     -> Action m (Either IntegrationFailure Sha)
@@ -169,7 +169,7 @@ data IntegrationFailure = IntegrationFailure BaseBranch GitIntegrationFailure
 tryIntegrate
   :: Action :> es
   => Text
-  -> (PullRequestId, Branch, Sha)
+  -> (PullRequestId, Sha)
   -> [PullRequestId]
   -> Eff es (Either IntegrationFailure Sha)
 tryIntegrate mergeMessage candidate train =
@@ -255,7 +255,7 @@ runAction
   -> Eff es a
 runAction config =
   interpret $ \_ -> \case
-    TryIntegrate message (pr, ref, sha) train -> do
+    TryIntegrate message (pr, sha) train -> do
       ensureCloned config
 
       let targetBranch = fromMaybe (Git.Branch $ Config.branch config) (trainBranch train)
@@ -263,7 +263,6 @@ runAction config =
       shaOrFailed <-
         Git.tryIntegrate
           message
-          ref
           sha
           (Git.toRemoteBranch targetBranch)
           (testBranch config pr)
@@ -1170,11 +1169,6 @@ proceedCandidate pr state =
     _ ->
       pure state -- BuildPending
 
--- Given a pull request id, returns the name of the GitHub ref for that pull
--- request, so it can be fetched.
-getPullRequestRef :: PullRequestId -> Branch
-getPullRequestRef (PullRequestId n) = Branch $ format "refs/pull/{}/head" [n]
-
 -- Integrates proposed changes from the pull request into the target branch.
 -- The pull request must exist in the project.
 tryIntegratePullRequest :: Action :> es => PullRequest -> ProjectState -> Eff es ProjectState
@@ -1185,8 +1179,7 @@ tryIntegratePullRequest pr state =
     title = Pr.title pr
     Approval (Username approvedBy) _source approvalType _retriedBy priority = fromJust $ Pr.approval pr
     candidateSha = Pr.sha pr
-    candidateRef = getPullRequestRef prId
-    candidate = (prId, candidateRef, candidateSha)
+    candidate = (prId, candidateSha)
     mergeMessageLines =
       [ format "Merge #{}: {}" (prNumber, title)
       , ""

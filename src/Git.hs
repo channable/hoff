@@ -32,7 +32,7 @@ module Git (
   deleteBranch,
   deleteRemoteBranch,
   doesGitDirectoryExist,
-  fetchBranch,
+  fetchSha,
   fetchBranchWithTags,
   forcePush,
   lastTag,
@@ -210,7 +210,7 @@ instance FromJSON GitIntegrationFailure
 instance ToJSON GitIntegrationFailure where toEncoding = Aeson.genericToEncoding Aeson.defaultOptions
 
 data GitOperation :: Effect where
-  FetchBranch :: Branch -> FetchWithTags -> GitOperation m ()
+  Fetch :: SomeRefSpec -> FetchWithTags -> GitOperation m ()
   ForcePush :: Sha -> Branch -> GitOperation m PushResult
   Push :: Sha -> Branch -> GitOperation m PushResult
   PushAtomic :: [SomeRefSpec] -> GitOperation m PushResult
@@ -231,11 +231,11 @@ data GitOperation :: Effect where
 
 type instance DispatchOf GitOperation = 'Dynamic
 
-fetchBranch :: GitOperation :> es => Branch -> Eff es ()
-fetchBranch remoteBranch = send $ FetchBranch remoteBranch NoTags
+fetchSha :: GitOperation :> es => Sha -> Eff es ()
+fetchSha sha = send $ Fetch (AsRefSpec sha) NoTags
 
 fetchBranchWithTags :: GitOperation :> es => Branch -> Eff es ()
-fetchBranchWithTags remoteBranch = send $ FetchBranch remoteBranch WithTags
+fetchBranchWithTags remoteBranch = send $ Fetch (AsRefSpec remoteBranch) WithTags
 
 forcePush :: GitOperation :> es => Sha -> Branch -> Eff es PushResult
 forcePush sha remoteBranch = send $ ForcePush sha remoteBranch
@@ -358,10 +358,10 @@ runGit userConfig repoDir =
           pure $ Just $ Sha $ Text.stripEnd newSha
   in
     interpret $ \_ -> \case
-      FetchBranch branch withTags -> do
+      Fetch ref withTags -> do
         result <- callGitInRepo $ case withTags of
-          WithTags -> ["fetch", "--tags", "origin", refSpec branch]
-          NoTags -> ["fetch", "origin", refSpec branch]
+          WithTags -> ["fetch", "--tags", "origin", refSpec ref]
+          NoTags -> ["fetch", "origin", refSpec ref]
         case result of
           Left (_, message) -> logWarnN $ "warning: git fetch failed. Reason: " <> message
           Right _ -> return ()
@@ -547,7 +547,7 @@ runGitReadOnly userConfig repoDir = runGit userConfig repoDir . augmentedGitOper
   augmentedGitOperation = interpose $ \_ operation -> case operation of
     -- These operations only operate locally, or only perform reads from the
     -- remote, so they are safe to execute.
-    FetchBranch branch withTags -> send $ FetchBranch branch withTags
+    Fetch ref withTags -> send $ Fetch ref withTags
     Rebase sha branch -> send $ Rebase sha branch
     Merge sha branch -> send $ Merge sha branch
     Checkout branch -> send $ Checkout branch
@@ -584,13 +584,11 @@ runGitReadOnly userConfig repoDir = runGit userConfig repoDir . augmentedGitOper
 -- Fetches the target branch, rebases the candidate on top of the target branch,
 -- and if that was successful, force-pushes the resulting commits to the test
 -- branch.
-tryIntegrate :: GitOperation :> es => Text -> Branch -> Sha -> RemoteBranch -> Branch -> Eff es (Either GitIntegrationFailure Sha)
-tryIntegrate message candidateRef candidateSha targetBranch testBranch = do
-  -- Fetch the ref for the target commit that needs to be rebased, we might not
-  -- have it yet. Although Git supports fetching single commits, GitHub does
-  -- not, so we fetch the /refs/pull/:id/head ref that GitHub creates for every
-  -- pull request, and that should point to the candidate commit.
-  fetchBranch candidateRef
+tryIntegrate :: GitOperation :> es => Text -> Sha -> RemoteBranch -> Branch -> Eff es (Either GitIntegrationFailure Sha)
+tryIntegrate message candidateSha targetBranch testBranch = do
+  -- Fetch the candidate commit that needs to be rebased, we might not have it
+  -- yet.
+  fetchSha candidateSha
   -- Make sure the target branch is up to date. (If later -- after the test
   -- results come in, and we want to push -- it turns out that the target branch
   -- has new commits, then we just restart the cycle.)

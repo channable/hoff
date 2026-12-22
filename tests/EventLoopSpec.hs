@@ -98,7 +98,6 @@ populateRepository dir doClone =
     gitConfig key value = void $ git ["config", key, value]
     gitAdd file = void $ git ["add", file]
     gitBranch name sha = void $ git ["checkout", "-b", name, refSpec sha]
-    gitSetRef name sha = void $ git ["update-ref", name, refSpec sha]
     getHeadSha = Sha . Text.stripEnd <$> git ["rev-parse", "@"]
     -- Commits with the given message and returns the sha of the new commit.
     gitCommit message = git ["commit", "-m", message] >> getHeadSha
@@ -181,15 +180,6 @@ populateRepository dir doClone =
       -- is not bare, a push to a branch that we have checked out may fail, so
       -- we check out a branch that is never pushed to.
       gitBranch "unused" c3
-
-      -- Assign a pull request ref to some commits, like how they would exist
-      -- on GitHub. This enables fetching them later.
-      gitSetRef "refs/pull/3/head" c3'
-      gitSetRef "refs/pull/4/head" c4
-      gitSetRef "refs/pull/6/head" c6
-      gitSetRef "refs/pull/8/head" c7f
-      gitSetRef "refs/pull/9/head" cEmpty
-      gitSetRef "refs/pull/10/head" cReal
 
       return [c0, c1, c2, c3, c3', c4, c5, c6, c7, c7f, c8, cEmpty, cReal]
 
@@ -457,7 +447,6 @@ eventLoopSpec = parallel $ do
       (history, branches, _tagRefs, _tagAnns) <- withTestEnv' $ \shas runLoop _git -> do
         let
           [_c0, _c1, _c2, _c3, _c3', c4, _c5, _c6, _c7, _c7f, _c8, _cEmpty, _cReal] = shas
-          -- Note that at the remote, refs/pull/4/head points to c4.
           pr4 = PullRequestId 4
           branch = Branch "ahead"
 
@@ -500,7 +489,6 @@ eventLoopSpec = parallel $ do
       (history, branches, _tagRefs, _tagAnns) <- withTestEnv' $ \shas runLoop _git -> do
         let
           [_c0, _c1, _c2, _c3, _c3', c4, _c5, _c6, _c7, _c7f, _c8, _cEmpty, _cReal] = shas
-          -- Note that at the remote, refs/pull/4/head points to c4.
           pr4 = PullRequestId 4
           branch = Branch "ahead"
 
@@ -542,7 +530,6 @@ eventLoopSpec = parallel $ do
       (history, branches, _tagRefs, _tagAnns) <- withTestEnv' $ \shas runLoop _git -> do
         let
           [_c0, _c1, _c2, _c3, _c3', c4, _c5, _c6, _c7, _c7f, _c8, _cEmpty, _cReal] = shas
-          -- Note that at the remote, refs/pull/4/head points to c4.
           pr4 = PullRequestId 4
           branch = Branch "ahead"
 
@@ -707,7 +694,6 @@ eventLoopSpec = parallel $ do
       (history, branches, _tagRefs, _tagAnns) <- withTestEnv' $ \shas runLoop _git -> do
         let
           [_c0, _c1, _c2, _c3, _c3', _c4, _c5, c6, _c7, _c7f, _c8, _cEmpty, _cReal] = shas
-          -- Note that at the remote, refs/pull/6/head points to c6.
           pr6 = PullRequestId 6
           branch = Branch "intro"
 
