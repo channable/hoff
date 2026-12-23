@@ -44,6 +44,7 @@ import Control.Exception (assert)
 import Control.Monad (foldM, unless, void, when, (>=>))
 import Control.Monad.STM (atomically)
 import Data.Either.Extra (maybeToEither)
+import Data.List (intercalate)
 import Data.IntSet (IntSet)
 import Data.Maybe (fromJust, fromMaybe, isJust)
 import Data.Text (Text)
@@ -1327,23 +1328,21 @@ feedbackOnStatus (BaseBranch projectBaseBranchName) pr state = case Pr.classifyP
       retriedByMsg = case retriedBy of
         Just user -> format " (retried by @{})" [user]
         Nothing -> mempty
-      queuePosition = Pr.getQueuePosition (Pr.pullRequestId pr) state
-      queuePositionMsg = case queuePosition of
-        0 -> "rebasing now"
-        -- FIXME: also tell which PRs we are waiting behind
-        1 -> "waiting for rebase behind one pull request"
-        n -> format "waiting for rebase behind {} pull requests" [n]
+      queueBefore = Pr.trainBefore (Pr.pullRequestId pr) state
+      queuePositionMsg = case queueBefore of
+        [] -> "rebasing now"
+        prs -> "waiting for rebase behind " ++ intercalate ", " (map (\(Pr.PullRequestId p) -> "#" ++ show p) prs)
       priorityMsg = case priority of
         Normal -> mempty
         High -> " with high priority"
     in
-      case (queuePosition, source) of
-        (0, Just reactable) -> ReactionFeedback reactable GithubApi.PlusOne
+      case (queueBefore, source) of
+        ([], Just reactable) -> ReactionFeedback reactable GithubApi.PlusOne
         _ ->
           CommentFeedback $
             format
               "Pull request approved for {}{} by @{}{}, {}."
-              [approvalCommand, priorityMsg, approvedBy, retriedByMsg, queuePositionMsg]
+              [approvalCommand, priorityMsg, approvedBy, retriedByMsg, Text.pack queuePositionMsg]
   PrStatusOutdated ->
     let BaseBranch baseBranchName = Pr.baseBranch pr
     in  CommentFeedback $ format "Push to {} detected, rebasing again." [baseBranchName]
@@ -1352,17 +1351,16 @@ feedbackOnStatus (BaseBranch projectBaseBranchName) pr state = case Pr.classifyP
       Sha sha = fromJust $ Pr.integrationSha pr
       preceding = Pr.trainBefore (Pr.pullRequestId pr) state
     in
-      -- FIXME: tell which PRs are in the train before this PR
-      CommentFeedback $ case length preceding of
-        0 -> format "Rebased as {}, waiting for CI …" [sha]
-        1 ->
+      CommentFeedback $ case preceding of
+        [] -> format "Rebased as {}, waiting for CI …" [sha]
+        [Pr.PullRequestId p] ->
           format
-            "Speculatively rebased as {} behind 1 other PR, waiting for CI …"
-            [sha]
-        n ->
+            "Speculatively rebased as {} behind one PR: {}\nWaiting for CI …"
+            [sha, Text.pack $ "#" ++ show p]
+        prs ->
           format
-            "Speculatively rebased as {} behind {} other PRs, waiting for CI …"
-            [sha, Text.pack $ show n]
+            "Speculatively rebased as {} behind {} PRs: {}\nWaiting for CI …"
+            [sha, Text.pack $ show $ length prs, Text.pack $ intercalate ", " $ map (\(Pr.PullRequestId p) -> "#" ++ show p) prs]
   PrStatusBuildStarted url -> CommentFeedback $ format "[CI job :yellow_circle:]({}) started." [url]
   PrStatusAwaitingPromotion -> CommentFeedback "The PR is waiting to be pushed to the target branch"
   PrStatusIntegrated -> CommentFeedback "The build succeeded."

@@ -589,19 +589,19 @@ main = hspec $ do
                       []
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as b71, waiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Some PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "dec")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as c82 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as c82 behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge and deploy to staging by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge and deploy to staging by @deckard, waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Another PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: true\nDeploy-Environment: staging\nDeploy-Subprojects: all\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "f16")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as d93 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as d93 behind 2 PRs: #1, #2\nWaiting for CI …"
                    ]
       classifiedPullRequestIds finalState
         `shouldBe` ClassifiedPullRequestIds
@@ -636,19 +636,19 @@ main = hspec $ do
                       []
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as b71, waiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #3: Another PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "f16")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1, #3."
                    , ATryIntegrate
                       "Merge #2: Some PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "dec")
                       [PullRequestId 1, PullRequestId 3]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as b73 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as b73 behind 2 PRs: #1, #3\nWaiting for CI …"
                    ]
       Project.mergeTrain state' `shouldBe` [PullRequestId 1, PullRequestId 3, PullRequestId 2]
       Project.pullRequests state'
@@ -727,19 +727,19 @@ main = hspec $ do
                       []
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nRebased as b71, waiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #2."
                    , ATryIntegrate
                       "Merge #1: Add Nexus 7 experiment\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 1, Branch "refs/pull/1/head", Sha "a38")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind one PR: #2\nWaiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #2, #1."
                    , ATryIntegrate
                       "Merge #3: Another PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "f16")
                       [PullRequestId 2, PullRequestId 1]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as b73 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as b73 behind 2 PRs: #2, #1\nWaiting for CI …"
                    ]
 
     it "abandons integration when a pull request is closed" $ do
@@ -775,12 +775,12 @@ main = hspec $ do
                       []
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as b71, waiting for CI …"
                    , AIsReviewer "deckard"
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Some PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "dec")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as b72 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "Abandoning this pull request because it was closed."
                    , ACleanupTestBranch (PullRequestId 1)
                    , ATryIntegrate
@@ -946,7 +946,7 @@ main = hspec $ do
         results = defaultResults{resultIntegrate = [Right (Sha "11f"), Right (Sha "22f")]}
         (_state', actions) = runActionCustom results $ handleEventsTest events state
 
-      actions `shouldContain` [ALeaveComment prId2 "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."]
+      actions `shouldContain` [ALeaveComment prId2 "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."]
 
       -- We check that we don't add /any/ reaction, not just that we don't add :+1:.
       let allPossibleReactions = [minBound .. maxBound]
@@ -1885,7 +1885,7 @@ main = hspec $ do
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1b2, waiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -1893,7 +1893,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nThe [build failed :x:](example.com/1b2).\n\nIf this is the result of a flaky test, then tag me again with the `retry` command.  Otherwise, push a new commit and tag me again."
                    , ATryIntegrate
@@ -1964,7 +1964,7 @@ main = hspec $ do
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1b2, waiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -1972,10 +1972,10 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: ... Performance\n\n\
                       \Approved-by: deckard\n\
@@ -1983,7 +1983,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ab3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3b2) started."
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPush to master detected, rebasing again."
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPush to master detected, rebasing again."
@@ -2003,7 +2003,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b3 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b3 behind one PR: #1\nWaiting for CI …"
                    , ATryIntegrate
                       "Merge #3: ... Performance\n\n\
                       \Approved-by: deckard\n\
@@ -2011,7 +2011,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ab3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b3 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b3 behind 2 PRs: #1, #2\nWaiting for CI …"
                    ]
 
     it "does not restart integration after a push to master from a previous merge in the merge train" $ do
@@ -2065,7 +2065,7 @@ main = hspec $ do
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1b2, waiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -2073,10 +2073,10 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: ... Performance\n\n\
                       \Approved-by: deckard\n\
@@ -2084,7 +2084,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ab3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3b2) started."
                    , ATryForcePush (Branch "fst") (Sha "1b2")
                    , ATryPromote (Sha "1b2")
@@ -2143,7 +2143,7 @@ main = hspec $ do
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1b2, waiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -2151,10 +2151,10 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: ... Performance\n\n\
                       \Approved-by: deckard\n\
@@ -2162,7 +2162,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ab3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3b2 behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3b2) started."
                    , ATryForcePush (Branch "fst") (Sha "1b2")
                    , ATryPromote (Sha "1b2")
@@ -2213,7 +2213,7 @@ main = hspec $ do
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1b2, waiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1b2) started."
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -2221,7 +2221,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , ATryForcePush (Branch "fst") (Sha "1b2")
                    , ATryPromote (Sha "1b2")
@@ -2334,7 +2334,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -2342,7 +2342,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , ATryPromote (Sha "1b2")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -2511,7 +2511,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: ... Of the ...\n\n\
                       \Approved-by: deckard\n\
@@ -2519,7 +2519,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "ab2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2b2 behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2b2) started."
                    , ATryForcePush (Branch "fst") (Sha "1b2")
                    , ATryPromote (Sha "1b2")
@@ -2621,7 +2621,7 @@ main = hspec $ do
                       "Merge #1: Untitled\n\nApproved-by: fred\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 1, Branch "refs/pull/1/head", Sha "f34")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 49d behind 1 other PR, waiting for CI \x2026"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 49d behind one PR: #2\nWaiting for CI \x2026"
                    ]
 
     it "pushes after a successful build" $ do
@@ -2895,7 +2895,7 @@ main = hspec $ do
                       "Merge #2: Add my test results\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "f37")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 38e behind 1 other PR, waiting for CI \x2026"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 38e behind one PR: #1\nWaiting for CI \x2026"
                    ]
 
     it "reports the build status if a user retries the same commit" $ do
@@ -3468,7 +3468,7 @@ main = hspec $ do
                      , ALeaveComment
                         (PullRequestId 13)
                         "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                        \waiting for rebase behind one pull request."
+                        \waiting for rebase behind #12."
                      , ATryIntegrate
                         "Merge #13: Thirteenth PR\n\n\
                         \Approved-by: deckard\n\
@@ -3476,7 +3476,7 @@ main = hspec $ do
                         \Auto-deploy: false\n"
                         (PullRequestId 13, Branch "refs/pull/13/head", Sha "13a")
                         [PullRequestId 12]
-                     , ALeaveComment (PullRequestId 13) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1b3 behind 1 other PR, waiting for CI …"
+                     , ALeaveComment (PullRequestId 13) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1b3 behind one PR: #12\nWaiting for CI …"
                      , ALeaveComment (PullRequestId 12) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/required/1b2) started."
                      , ATryForcePush (Branch "tth") (Sha "1b2")
                      , ATryPromote (Sha "1b2")
@@ -4200,7 +4200,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4208,12 +4208,12 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -4221,7 +4221,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "Stopping integration because the PR changed after approval."
                    , ACleanupTestBranch (PullRequestId 1)
                    , ATryIntegrate
@@ -4239,7 +4239,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 6cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 6cd behind one PR: #2\nWaiting for CI …"
                    ]
       classifiedPullRequestIds finalState
         `shouldBe` ClassifiedPullRequestIds
@@ -4290,7 +4290,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4304,7 +4304,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                    \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -4312,7 +4312,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -4382,7 +4382,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4396,7 +4396,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                    \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -4404,7 +4404,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment
                       (PullRequestId 1)
                       "<!-- Hoff: ignore -->\nThe [build failed :x:](ci.example.com/1ab).\n\n\
@@ -4427,7 +4427,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 6cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 6cd behind one PR: #2\nWaiting for CI …"
                    ]
       classifiedPullRequestIds finalState
         `shouldBe` ClassifiedPullRequestIds
@@ -4473,7 +4473,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4539,7 +4539,7 @@ main = hspec $ do
                      , ALeaveComment
                         (PullRequestId 2)
                         "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                        \waiting for rebase behind one pull request."
+                        \waiting for rebase behind #1."
                      , ATryIntegrate
                         "Merge #2: Second PR\n\n\
                         \Approved-by: deckard\n\
@@ -4556,7 +4556,7 @@ main = hspec $ do
                      , ALeaveComment
                         (PullRequestId 3)
                         "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                        \waiting for rebase behind one pull request."
+                        \waiting for rebase behind #1."
                      , ATryIntegrate
                         "Merge #3: Third PR\n\n\
                         \Approved-by: deckard\n\
@@ -4564,14 +4564,14 @@ main = hspec $ do
                         \Auto-deploy: false\n"
                         (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                         [PullRequestId 1]
-                     , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 1 other PR, waiting for CI …"
+                     , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind one PR: #1\nWaiting for CI …"
                      , -- upon commit changed on PR#2, there is no reason to reintegrate PR#3
                        -- PR#2 is moved to the end of the train after a new merge command
                        AIsReviewer "deckard"
                      , ALeaveComment
                         (PullRequestId 2)
                         "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                        \waiting for rebase behind 2 pull requests."
+                        \waiting for rebase behind #1, #3."
                      , ATryIntegrate
                         "Merge #2: Second PR\n\n\
                         \Approved-by: deckard\n\
@@ -4579,7 +4579,7 @@ main = hspec $ do
                         \Auto-deploy: false\n"
                         (PullRequestId 2, Branch "refs/pull/2/head", Sha "c2d")
                         [PullRequestId 1, PullRequestId 3]
-                     , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 2 other PRs, waiting for CI …"
+                     , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 2 PRs: #1, #3\nWaiting for CI …"
                      ]
         classifiedPullRequestIds finalState
           `shouldBe` ClassifiedPullRequestIds
@@ -4629,7 +4629,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4637,7 +4637,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -4687,7 +4687,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4695,7 +4695,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -4743,7 +4743,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4751,7 +4751,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment
                       (PullRequestId 1)
                       "<!-- Hoff: ignore -->\nThe build failed :x:.\n\n\
@@ -4822,7 +4822,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4830,7 +4830,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculative build failed :x:.  I will automatically retry after getting build results for #1."
                    , ALeaveComment
                       (PullRequestId 1)
@@ -4901,7 +4901,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4909,7 +4909,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -4960,7 +4960,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -4968,7 +4968,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculative build failed :x:.  I will automatically retry after getting build results for #1."
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
@@ -5022,7 +5022,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5030,7 +5030,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment
                       (PullRequestId 1)
                       "<!-- Hoff: ignore -->\nThe build failed :x:.\n\n\
@@ -5091,7 +5091,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5099,7 +5099,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment
                       (PullRequestId 1)
                       "<!-- Hoff: ignore -->\nThe build failed :x:.\n\n\
@@ -5160,7 +5160,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5168,7 +5168,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "Abandoning this pull request because it was closed."
                    , ACleanupTestBranch (PullRequestId 1)
                    , ATryIntegrate
@@ -5258,7 +5258,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5266,13 +5266,13 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -5280,7 +5280,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -5369,7 +5369,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 8)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #9."
                    , ATryIntegrate
                       "Merge #8: Eighth PR\n\n\
                       \Approved-by: deckard\n\
@@ -5377,13 +5377,13 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 8, Branch "refs/pull/8/head", Sha "cd8")
                       [PullRequestId 9]
-                   , ALeaveComment (PullRequestId 8) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 8) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #9\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 9) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 7)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #9, #8."
                    , ATryIntegrate
                       "Merge #7: Seventh PR\n\n\
                       \Approved-by: deckard\n\
@@ -5391,7 +5391,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 7, Branch "refs/pull/7/head", Sha "ef7")
                       [PullRequestId 9, PullRequestId 8]
-                   , ALeaveComment (PullRequestId 7) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 7) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #9, #8\nWaiting for CI …"
                    , ATryForcePush (Branch "nth") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 9)
@@ -5499,7 +5499,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5507,13 +5507,13 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -5521,12 +5521,12 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 4)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 3 pull requests."
+                      \waiting for rebase behind #1, #2, #3."
                    , ATryIntegrate
                       "Merge #4: Fourth PR\n\n\
                       \Approved-by: deckard\n\
@@ -5534,7 +5534,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 4, Branch "refs/pull/4/head", Sha "fe4")
                       [PullRequestId 1, PullRequestId 2, PullRequestId 3]
-                   , ALeaveComment (PullRequestId 4) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind 3 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 4) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind 3 PRs: #1, #2, #3\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -5603,18 +5603,18 @@ main = hspec $ do
                       }
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1ab, waiting for CI …"
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       { mergeMessage = "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       , mergeTrain = [PullRequestId 1]
                       }
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2bc) started."
                    , AIsReviewer (Username "deckard")
                    , ALeaveComment (PullRequestId 1) "Stopping integration because the PR changed after approval."
                    , ACleanupTestBranch (PullRequestId 1)
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #2."
                    , ATryIntegrate
                       { mergeMessage = "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
@@ -5626,15 +5626,15 @@ main = hspec $ do
                       , integrationCandidate = (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
                       , mergeTrain = [PullRequestId 2]
                       }
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind one PR: #2\nWaiting for CI …"
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind 2 pull requests."
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #2, #1."
                    , ATryIntegrate
                       { mergeMessage = "Merge #3: Third PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       , mergeTrain = [PullRequestId 2, PullRequestId 1]
                       }
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 5ef behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 5ef behind 2 PRs: #2, #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3cd) started."
                    , ATryForcePush (Branch "snd") (Sha "3cd")
                    , ATryPromote (Sha "3cd")
@@ -5685,13 +5685,13 @@ main = hspec $ do
                       }
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1ab, waiting for CI \8230"
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       { mergeMessage = "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       , mergeTrain = [PullRequestId 1]
                       }
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI \8230"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI \8230"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2bc) started."
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , ATryForcePush (Branch "fst") (Sha "1ab")
@@ -5744,17 +5744,17 @@ main = hspec $ do
                       }
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nRebased as 1ab, waiting for CI …"
                    , AIsReviewer (Username "deckard")
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, waiting for rebase behind #1."
                    , ATryIntegrate
                       { mergeMessage = "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       , mergeTrain = [PullRequestId 1]
                       }
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer (Username "deckard")
                    , ALeaveComment (PullRequestId 1) "Stopping integration because the PR changed after approval."
                    , ACleanupTestBranch (PullRequestId 1)
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge and deploy to production by @deckard, waiting for rebase behind one pull request."
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nPull request approved for merge and deploy to production by @deckard, waiting for rebase behind #2."
                    , ATryIntegrate
                       { mergeMessage = "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       , integrationCandidate = (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
@@ -5766,7 +5766,7 @@ main = hspec $ do
                       , integrationCandidate = (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
                       , mergeTrain = [PullRequestId 2]
                       }
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 4de behind one PR: #2\nWaiting for CI …"
                    , ATryForcePush (Branch "snd") (Sha "3cd")
                    , ATryPromote (Sha "3cd")
                    , ACleanupTestBranch (PullRequestId 2)
@@ -5833,7 +5833,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5841,7 +5841,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment
@@ -5863,7 +5863,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
                       [PullRequestId 3]
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1de behind one PR: #3\nWaiting for CI …"
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5871,7 +5871,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 3, PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2ef behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2ef behind 2 PRs: #3, #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3cd) started."
                    , ATryForcePush (Branch "trd") (Sha "3cd")
                    , ATryPromote (Sha "3cd")
@@ -5936,7 +5936,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -5944,12 +5944,12 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -5957,7 +5957,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 1, PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3cd behind 2 PRs: #1, #2\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment (PullRequestId 2) "Stopping integration because the PR changed after approval."
@@ -5981,7 +5981,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1ef behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1ef behind one PR: #2\nWaiting for CI …"
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -5989,7 +5989,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 2, PullRequestId 1]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3fg behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3fg behind 2 PRs: #2, #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/2de) started."
                    , ATryForcePush (Branch "snd") (Sha "2de")
                    , ATryPromote (Sha "2de")
@@ -6054,7 +6054,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -6062,7 +6062,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2bc behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1ab) started."
                    , AIsReviewer "deckard"
                    , ALeaveComment
@@ -6086,7 +6086,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 1, Branch "refs/pull/1/head", Sha "ab1")
                       [PullRequestId 3]
-                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\nSpeculatively rebased as 1de behind one PR: #3\nWaiting for CI …"
                    , ATryIntegrate
                       "Merge #2: Second PR\n\n\
                       \Approved-by: deckard\n\
@@ -6094,7 +6094,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 3, PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2ef behind 2 other PRs, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2ef behind 2 PRs: #3, #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/3cd) started."
                    , ATryForcePush (Branch "trd") (Sha "3cd")
                    , ATryPromoteWithTag (Sha "3cd") (TagName "v2") (TagMessage "v2 (autodeploy)\n\nchangelog\n")
@@ -6192,7 +6192,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2de behind one PR: #1\nWaiting for CI …"
                    , ALeaveComment (PullRequestId 1) "<!-- Hoff: ignore -->\n[CI job :yellow_circle:](example.com/1cd) started."
                    , ATryForcePush (Branch "fst") (Sha "1cd")
                    , ATryPromote (Sha "1cd")
@@ -6433,7 +6433,7 @@ main = hspec $ do
                       \Auto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2de behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2de behind one PR: #1\nWaiting for CI …"
                    , ATryForcePush (Branch "fst") (Sha "1ab")
                    , ATryPromote (Sha "1ab")
                    , ACleanupTestBranch (PullRequestId 1)
@@ -6610,17 +6610,17 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 2)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind one pull request."
+                      \waiting for rebase behind #1."
                    , ATryIntegrate
                       "Merge #2: Second PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 2, Branch "refs/pull/2/head", Sha "cd2")
                       [PullRequestId 1]
-                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 2) "<!-- Hoff: ignore -->\nSpeculatively rebased as 2cd behind one PR: #1\nWaiting for CI …"
                    , AIsReviewer "deckard"
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                      \waiting for rebase behind 2 pull requests."
+                      \waiting for rebase behind #1, #2."
                    ]
       classifiedPullRequestIds midState
         `shouldBe` ClassifiedPullRequestIds
@@ -6649,7 +6649,7 @@ main = hspec $ do
                       "Merge #3: Third PR\n\nApproved-by: deckard\nPriority: Normal\nAuto-deploy: false\n"
                       (PullRequestId 3, Branch "refs/pull/3/head", Sha "ef3")
                       [PullRequestId 2]
-                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3ef behind 1 other PR, waiting for CI …"
+                   , ALeaveComment (PullRequestId 3) "<!-- Hoff: ignore -->\nSpeculatively rebased as 3ef behind one PR: #2\nWaiting for CI …"
                    ]
       classifiedPullRequestIds finalState
         `shouldBe` ClassifiedPullRequestIds
