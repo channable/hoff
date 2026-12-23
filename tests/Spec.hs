@@ -4304,7 +4304,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                    \waiting for rebase behind #1, #2."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
@@ -4396,7 +4396,7 @@ main = hspec $ do
                    , ALeaveComment
                       (PullRequestId 3)
                       "<!-- Hoff: ignore -->\nPull request approved for merge by @deckard, \
-                    \waiting for rebase behind #1, #2."
+                      \waiting for rebase behind #1, #2."
                    , ATryIntegrate
                       "Merge #3: Third PR\n\n\
                       \Approved-by: deckard\n\
