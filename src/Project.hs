@@ -39,7 +39,6 @@ module Project (
   emptyProjectState,
   isInProgress,
   existsPullRequest,
-  getQueuePosition,
   insertPullRequest,
   integrationSha,
   pause,
@@ -550,12 +549,6 @@ filterPullRequestsBy p = filter p . sortedPullRequests
 -- Return all PRs, in order of the merge train, the remainder in the PR number order
 sortedPullRequests :: ProjectState -> [PullRequest]
 sortedPullRequests state = trainPullRequests state ++ [pr | pr <- IntMap.elems (pullRequests state), pullRequestId pr `notElem` mergeTrain state]
-
--- Returns the number of pull requests that will be rebased and checked on CI
--- before the PR with the given id will be rebased, in case no other pull
--- requests get approved in the mean time (priority PRs can skip ahead).
-getQueuePosition :: PullRequestId -> ProjectState -> Int
-getQueuePosition pid = length . trainBefore pid
 
 trainBefore :: PullRequestId -> ProjectState -> [PullRequestId]
 trainBefore pr0 = takeWhile (/= pr0) . mergeTrain
