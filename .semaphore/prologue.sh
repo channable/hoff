@@ -28,7 +28,7 @@ sudo mount "$DOCKER_DEV" /mnt
 
 # Install Nix. We install in single-user mode (--no-daemon) because the Nix
 # process can access the running SSH agent to fetch private Git repositories.
-curl -o install-nix https://releases.nixos.org/nix/nix-2.24.10/install
+curl -o install-nix https://releases.nixos.org/nix/nix-2.36.1/install
 sha256sum --check .semaphore/install-nix.sha256
 
 sudo systemctl stop docker.socket
